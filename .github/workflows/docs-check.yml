@@ -1,4 +1,4 @@
-name: Kiểm tra cấu trúc tài liệu
+name: Kiểm tra chất lượng tài liệu
 
 on:
   push:
@@ -10,7 +10,9 @@ on:
       - "lab4/**"
       - "lab5/**"
       - "lab6/**"
+      - "lab7/**"
       - "docs/**"
+      - ".markdownlint.jsonc"
       - ".github/workflows/docs-check.yml"
   pull_request:
     paths:
@@ -21,24 +23,37 @@ on:
       - "lab4/**"
       - "lab5/**"
       - "lab6/**"
+      - "lab7/**"
       - "docs/**"
+      - ".markdownlint.jsonc"
       - ".github/workflows/docs-check.yml"
 
 jobs:
-  structure:
-    name: Kiểm tra các tài liệu bắt buộc
+  docs-check:
+    name: Kiểm tra tài liệu và ADR
     runs-on: ubuntu-latest
     steps:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
-      - name: Kiểm tra cấu trúc kho
+      - name: Cài Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Kiểm tra Markdown
+        run: npx --yes markdownlint-cli2 "**/*.md"
+      - name: Kiểm tra cấu trúc ADR
         run: |
-          test -f README.md
-          test -f AI_LOG.md
-          test -f context-pack.md
-          test -f adr/0001-chon-vector-store.md
-          test -f adr/0002-co-che-phan-quyen-truy-xuat.md
-          test -f lab4/LAB4_RAG_DESIGN.md
-          test -f lab5/LAB5_C4_SERVING.md
-          test -f lab6/LAB6_EVALUATION_REPORT.md
+          for f in adr/*.md; do
+            grep -q '^## Quyết định$' "$f" || { echo "::error file=$f::Thiếu mục Quyết định"; exit 1; }
+            grep -q '^## Hệ quả$' "$f" || { echo "::error file=$f::Thiếu mục Hệ quả"; exit 1; }
+            grep -q 'Trạng thái:' "$f" || { echo "::error file=$f::Thiếu trạng thái ADR"; exit 1; }
+            grep -Eq '(^## Bối cảnh$|Ngữ cảnh:)' "$f" || { echo "::error file=$f::Thiếu bối cảnh ADR"; exit 1; }
+          done
+      - name: Kiểm tra tài liệu Lab 7
+        run: |
           test -f docs/SAD.md
+          test -f adr/0005-failover-llm-noi-bo.md
+          test -f lab7/LAB7_REVIEW.md
+      - name: Quét khóa API bị lộ
+        run: |
+          ! grep -rnE "sk-[A-Za-z0-9_-]{20,}" --include="*.md" --include="*.py" .

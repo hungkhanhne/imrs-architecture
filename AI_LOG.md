@@ -1,6 +1,6 @@
-# Nhật ký sử dụng AI - Lab 4, Lab 5 và Lab 6
+# Nhật ký sử dụng AI - Lab 4 đến Lab 7
 
-Nhật ký các bước sử dụng công cụ trong quá trình hoàn thiện Lab 4–6.
+Nhật ký các bước sử dụng công cụ trong quá trình hoàn thiện Lab 4–7.
 
 | # | Công cụ | Mục đích | Yêu cầu đầu vào (tóm tắt) | Kết quả AI | Đánh giá của sinh viên | Chỉnh sửa |
 |---|---|---|---|---|---|---|
@@ -34,3 +34,14 @@ Nhật ký các bước sử dụng công cụ trong quá trình hoàn thiện L
 | 5 | OpenAI Codex | Thiết kế guardrails | Ánh xạ Risk Themes sang Governor, sandbox, HITL, least privilege, audit và kiểm soát RAG. | Bổ sung sơ đồ trước/sau, state machine và cấu hình Docker mẫu. | Kiểm tra cấu hình trên hạ tầng đích; các giới hạn ngoài đề cần thử nghiệm. | Không tự đặt `TOKEN_BUDGET`/`TOTAL_TIMEOUT`; giữ MAX_STEPS/MAX_RETRIES là giá trị tham khảo, chưa benchmark. |
 | 6 | OpenAI Codex | Soạn ADR-0004 | Ghi lại bối cảnh, quyết định, phương án, hệ quả và việc còn phải làm. | Đề xuất kiểm soát tất định ngoài LLM và nêu rủi ro còn lại. | Nhóm/stakeholder quyết định trạng thái ADR trước khi xem là được chấp nhận. | Tạo `adr/0004-guardrails-cho-he-da-tac-nhan.md` với trạng thái “Đề xuất”. |
 | 7 | OpenAI Codex | Đối chiếu người–AI và phản tư | So sánh rubric, đề bài và tài liệu Word; phân biệt xuất xứ phát hiện. | Hồ sơ không ghi lại quá trình nhóm tự đánh giá; một số giả định cần ghi rõ mức độ chắc chắn. | Phân loại theo căn cứ trong đề, phần AI bổ sung và giả thuyết cần kiểm tra. | Tổng hợp căn cứ, ứng viên false positive và phản tư theo yêu cầu. |
+
+## Lab 7 — Tổng hợp SAD và Docs-as-code
+
+| # | Công cụ | Mục đích | Yêu cầu đầu vào (tóm tắt) | Kết quả hỗ trợ | Đánh giá/giới hạn | Thay đổi trong repo |
+|---|---|---|---|---|---|---|
+| 1 | OpenAI Codex | Đọc Lab 7 và rubric arc42 | Đối chiếu `lab7.zip` với `SAD-Lab-Manual-v3.pdf`. | Rút ra yêu cầu 12 mục arc42, truy vết ASR, LLMOps, Docs-as-code, review và nhật ký. | Bản tham khảo còn thiếu dữ liệu Lab 2–3 và chứa các việc chỉ người nộp mới có thể xác nhận. | Dùng cấu trúc arc42 trong `docs/SAD.md`; ghi các nội dung chưa có căn cứ ở `lab7/LAB7_REVIEW.md`. |
+| 2 | OpenAI Codex | Hợp nhất kiến trúc Lab 1–6 | Dùng các tài liệu hiện có trong repo, `context-pack.md` và bản tham khảo Word. | Nối RAG, serving, âm thanh bất đồng bộ và CAAN; chuẩn hóa tên thành phần và ranh giới. | Sơ đồ Lab 2–3 gốc và hợp đồng HIS chưa nằm trong repo; không tuyên bố đã đối chiếu hình gốc. | Cập nhật SAD với các sơ đồ tích hợp và ma trận truy vết. |
+| 3 | OpenAI Codex | Xử lý khoảng trống Availability | Đối chiếu QA03 Lab 1 với Circuit Breaker/Fallback Lab 5. | Đưa ra quyết định đề xuất Primary/Fallback, cờ `degraded=true` và xử lý lỗi kép. | Năng lực fallback, timeout, ngưỡng breaker và mục tiêu phục hồi chưa được đo/phê duyệt. | Tạo `adr/0005-failover-llm-noi-bo.md`. |
+| 4 | OpenAI Codex | Tổng hợp khung LLMOps | Dựa trên yêu cầu Lab 7 và các guardrails Lab 4–6. | Mô tả phiên bản model/prompt/corpus, golden set, phê duyệt, telemetry, drift và rollback. | Không tự đặt ngưỡng số chưa có căn cứ; cơ chế alias/canary cần xác nhận theo hạ tầng thật. | Thêm mục 8.3 và sơ đồ vòng đời vào `docs/SAD.md`. |
+| 5 | OpenAI Codex | Chuẩn bị Docs-as-code | Dùng cấu hình workflow đính kèm trong `lab7.zip` và cấu trúc repo hiện tại. | Chuẩn bị lint Markdown, kiểm tra ADR, kiểm tra file Lab 7 và quét chuỗi khóa API. | Chưa chạy trên GitHub Actions; không tạo ảnh kết quả xanh/đỏ thay cho bằng chứng thực tế. | Cập nhật `.github/workflows/docs-check.yml`, thêm `.markdownlint.jsonc`. |
+| 6 | OpenAI Codex | Rà soát nhất quán và các mục cần người nộp | Kiểm tra traceability, số liệu, thuật ngữ và các phần phụ thuộc hoạt động GitHub/peer review. | Ghi rõ phần đã tổng hợp và bằng chứng còn thiếu. | Chưa có Pull Request peer review hoặc phản tư cá nhân; các phần này không thể ghi nhận là đã hoàn tất. | Tạo `lab7/LAB7_REVIEW.md` và cập nhật README. |

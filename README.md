@@ -21,11 +21,15 @@ lab5/
   LAB5_REVIEW_REPORT.md
 lab6/
   LAB6_EVALUATION_REPORT.md
+lab7/
+  LAB7_REVIEW.md
 docs/
   SAD.md
+  (hồ sơ kiến trúc arc42 tổng hợp Lab 1-7)
 .github/
   workflows/
     docs-check.yml
+.markdownlint.jsonc
 ```
 
 ## Nội dung hiện có
@@ -38,8 +42,11 @@ docs/
 - [Báo cáo rà soát chéo tài liệu Lab 5](lab5/LAB5_REVIEW_REPORT.md): phát hiện đối chiếu Word/Excel và căn cứ theo section/sheet/cell.
 - [Lab 6 - Đánh giá CAAN theo ATAM rút gọn](lab6/LAB6_EVALUATION_REPORT.md): approaches, Utility Tree, bốn kịch bản red-team, Risk Themes, guardrails, sơ đồ và phản tư.
 - [ADR-0004 - Guardrails CAAN](adr/0004-guardrails-cho-he-da-tac-nhan.md): đề xuất giới hạn vòng lặp, sandbox, xác nhận thao tác ghi và tách trạng thái.
+- [ADR-0005 - Chuyển dự phòng LLM nội bộ](adr/0005-failover-llm-noi-bo.md): đề xuất chuyển Primary/Fallback bằng Circuit Breaker và đánh dấu chế độ suy giảm.
+- [Lab 7 - Rà soát và bàn giao](lab7/LAB7_REVIEW.md): đối chiếu nguồn, truy vết số liệu, rà soát nhất quán và các bằng chứng cần thực hiện trên GitHub.
 - [Gói ngữ cảnh](context-pack.md): các ràng buộc Lab 1 và baseline Lab 2-5.
-- [Nhật ký công cụ](AI_LOG.md): ghi nhận quá trình hỗ trợ và các nội dung được cập nhật qua Lab 4-6.
-- [Hồ sơ kiến trúc](docs/SAD.md): bản nền sau Lab 4, sẽ được tổng hợp/cập nhật ở Lab 7.
+- [Nhật ký công cụ](AI_LOG.md): nhật ký Lab 4-7 theo yêu cầu của đề cương.
+- [Hồ sơ kiến trúc](docs/SAD.md): SAD arc42 tổng hợp Lab 1-7, gồm ma trận truy vết và khung LLMOps.
+- [Workflow kiểm tra tài liệu](.github/workflows/docs-check.yml): kiểm tra Markdown, cấu trúc ADR, file Lab 7 và chuỗi khóa API phổ biến.
 
-Tài liệu nguồn PDF/Word của Lab 1-4 được giữ trong thư mục làm việc bên cạnh các deliverable để tra cứu. Bản nộp cuối cần bảo đảm các file tham chiếu và chính sách lưu trữ phù hợp với yêu cầu của lớp.
+Các mục tiêu hiệu năng, cấu hình dự phòng và ngưỡng LLMOps trong hồ sơ chưa được xem là kết quả đo. Bằng chứng workflow, peer review và phản tư cá nhân được ghi rõ trong `lab7/LAB7_REVIEW.md` để người nộp bổ sung từ hoạt động thực tế.
