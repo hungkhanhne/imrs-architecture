@@ -20,7 +20,7 @@
 | Tên thành phần nhất quán | Giữ tên từ Labs 2–6 như `QueryOrchestrator`, `VectorDBConnector`, `CircuitBreaker`, `Execution Governor` và `Tool Policy Gateway`. |
 | Số liệu có nguồn | Giá trị đầu vào được gắn với Lab 1/5; ngưỡng LLMOps không có căn cứ thực nghiệm nên không tự đặt. Xem bảng dưới. |
 | Ghi chú biên tập trong bản tham khảo | Đã bỏ các nhãn biên tập và lời nhắc điền biểu mẫu khỏi SAD cuối; giữ lại thông tin thiết kế, rủi ro và yêu cầu chưa được xác nhận. |
-| GitHub Actions | [Lần chạy lỗi của commit 490cc1b](https://github.com/hungkhanhne/imrs-architecture/actions/runs/46938925702) báo quy tắc MD060 ở bảng và MD022 ở Lab 6; đã sửa cấu hình/lề dòng. Cần ghi nhận lần chạy thành công sau commit sửa. |
+| GitHub Actions | [Lần lỗi đầu](https://github.com/hungkhanhne/imrs-architecture/actions/runs/46938925702) báo MD060 ở bảng và MD022 ở Lab 6. [Lần lỗi tiếp theo](https://github.com/hungkhanhne/imrs-architecture/actions/runs/46940364278) báo ADR-0003 thiếu mục Hệ quả. Sau khi sửa, [lần chạy thành công](https://github.com/hungkhanhne/imrs-architecture/actions/runs/46940857647) đã qua toàn bộ job kiểm tra. |
 | Peer review | Chưa có Pull Request hoặc nhận xét thật của nhóm khác; không tạo nhận xét thay người review. |
 
 ## 3. Truy vết số liệu và giả định

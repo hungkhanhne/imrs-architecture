@@ -58,4 +58,4 @@ docs/
 - [Hồ sơ kiến trúc](docs/SAD.md): SAD arc42 tổng hợp Lab 1-7, gồm ma trận truy vết và khung LLMOps.
 - [Workflow kiểm tra tài liệu](.github/workflows/docs-check.yml): kiểm tra Markdown, cấu trúc ADR, file Lab 7 và chuỗi khóa API phổ biến.
 
-Các mục tiêu hiệu năng, cấu hình dự phòng và ngưỡng LLMOps trong hồ sơ chưa được xem là kết quả đo. Bằng chứng workflow, peer review và phản tư cá nhân được ghi rõ trong `lab7/LAB7_REVIEW.md` để người nộp bổ sung từ hoạt động thực tế. Tệp Word tham khảo Lab 4 và tài liệu hướng dẫn thực hành được giữ ngoài repository.
+Các mục tiêu hiệu năng, cấu hình dự phòng và ngưỡng LLMOps trong hồ sơ chưa được xem là kết quả đo. Đường dẫn workflow thất bại/thành công và các mục peer review, phản tư cá nhân được ghi trong `lab7/LAB7_REVIEW.md`. Tệp Word tham khảo Lab 4 và tài liệu hướng dẫn thực hành được giữ ngoài repository.

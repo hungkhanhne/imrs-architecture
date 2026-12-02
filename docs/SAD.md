@@ -396,4 +396,4 @@ Các tiêu chí là mục tiêu thiết kế; chỉ ghi đạt/chưa đạt sau 
 
 ## Giới hạn hồ sơ
 
-Đã tổng hợp sản phẩm có trong repo và tài liệu Lab 7 tham khảo. Bài Lab 1–3 gốc được lưu trong `lab1/`, `lab2/`, `lab3/`; sơ đồ nhúng trong Word chưa được chuyển toàn bộ sang Markdown. Benchmark, dự toán, phê duyệt stakeholder, bằng chứng chạy GitHub Actions, Pull Request peer review và hợp đồng HIS chưa có trong đầu vào; hồ sơ không mô tả các nội dung đó như đã xác minh. Các mục tiêu và ngưỡng chưa đo vẫn được ghi là mục tiêu/đề xuất.
+Đã tổng hợp sản phẩm có trong repo và tài liệu Lab 7 tham khảo. Bài Lab 1–3 gốc được lưu trong `lab1/`, `lab2/`, `lab3/`; sơ đồ nhúng trong Word chưa được chuyển toàn bộ sang Markdown. Bằng chứng chạy GitHub Actions có trong [báo cáo rà soát Lab 7](../lab7/LAB7_REVIEW.md). Benchmark, dự toán, phê duyệt stakeholder, Pull Request peer review và hợp đồng HIS chưa có trong đầu vào; hồ sơ không mô tả các nội dung đó như đã xác minh. Các mục tiêu và ngưỡng chưa đo vẫn được ghi là mục tiêu/đề xuất.
