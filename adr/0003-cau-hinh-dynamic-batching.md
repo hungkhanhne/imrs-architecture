@@ -18,6 +18,12 @@ Queue có giới hạn cấu hình. Khi queue đầy, gateway phải thực hi�
 
 `CircuitBreaker` quản lý Primary/Fallback độc lập với thuật toán gom lô: retry có giới hạn/backoff chỉ khi còn Closed; Open thì không gọi Primary; Half-Open chỉ cho một probe đồng thời. Câu trả lời từ Fallback phải kèm `degraded=true` để UI thông báo. `FAILURE_THRESHOLD`, timeout gọi mô hình, retry budget/backoff và `RESET_TIMEOUT` là tham số cần xác định qua thử nghiệm.
 
+## Hệ quả
+
+- **Tích cực:** batch tối đa 4 cho năng lực tính toán theo giả định lô đầy cao hơn tốc độ đến trung bình; cấu hình có thể thay đổi sau khi đo tải. Hàng đợi giới hạn giúp tránh chờ vô hạn.
+- **Đánh đổi:** cửa sổ gom lô có thể tăng thời gian chờ; với `MAX_WAIT_TIME=50 ms`, batch không được bảo đảm đầy. Khi hàng đợi đầy, một số yêu cầu phải chờ có kiểm soát hoặc nhận phản hồi quá tải.
+- **Rủi ro cần kiểm chứng:** thời gian batch là giả định, không phải TTFT; tải tóm tắt và embedding cùng GPU chưa được tính, năng lực Fallback và chính sách retry/timeout chưa được đo. Các mục này được phân tích chi tiết ở phần Rủi ro và Trade-off Points dưới đây.
+
 ## Các phương án đã cân nhắc
 
 | Phương án | Lợi ích theo giả định đề bài | Chi phí/đánh đổi | Quyết định |
