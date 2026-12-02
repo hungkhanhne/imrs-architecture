@@ -20,7 +20,7 @@
 | Tên thành phần nhất quán | Giữ tên từ Labs 2–6 như `QueryOrchestrator`, `VectorDBConnector`, `CircuitBreaker`, `Execution Governor` và `Tool Policy Gateway`. |
 | Số liệu có nguồn | Giá trị đầu vào được gắn với Lab 1/5; ngưỡng LLMOps không có căn cứ thực nghiệm nên không tự đặt. Xem bảng dưới. |
 | Ghi chú biên tập trong bản tham khảo | Đã bỏ các nhãn biên tập và lời nhắc điền biểu mẫu khỏi SAD cuối; giữ lại thông tin thiết kế, rủi ro và yêu cầu chưa được xác nhận. |
-| Hình ảnh/bằng chứng GitHub Actions | Chưa có ảnh trạng thái chạy thực tế trong tài liệu đầu vào; workflow đã được chuẩn bị nhưng không ghi nhận là đã chạy thành công/thất bại. |
+| GitHub Actions | [Lần chạy lỗi của commit 490cc1b](https://github.com/hungkhanhne/imrs-architecture/actions/runs/46938925702) báo quy tắc MD060 ở bảng và MD022 ở Lab 6; đã sửa cấu hình/lề dòng. Cần ghi nhận lần chạy thành công sau commit sửa. |
 | Peer review | Chưa có Pull Request hoặc nhận xét thật của nhóm khác; không tạo nhận xét thay người review. |
 
 ## 3. Truy vết số liệu và giả định
@@ -42,7 +42,7 @@
 - Đã bổ sung ADR-0005 vì yêu cầu Availability cần một quyết định truy vết rõ ràng; trạng thái là đề xuất cho tới khi kiểm thử/phê duyệt.
 - Đã giữ phân biệt giữa mục tiêu và kết quả đo, đặc biệt với TTFT, phục hồi, batch, năng lực fallback và ngưỡng LLMOps.
 - Đã nêu rõ Redis phục vụ hai miền dữ liệu và cần cách ly; không khẳng định thiết kế ban đầu đã có ACL/TTL nếu tài liệu không chứng minh.
-- Chưa thể khẳng định các sơ đồ Lab 2–3 đã được tái sử dụng nguyên bản vì không có thư mục sơ đồ nguồn tương ứng trong repo. SAD chỉ mô tả những tên/thành phần được ghi nhận.
+- Bài gốc Lab 2–3 nay được lưu trong repo dưới dạng Word; SAD dùng các tên/thành phần đã đối chiếu, còn sơ đồ nhúng chưa được chuyển toàn bộ sang Markdown.
 
 ## 5. Hai cách trình bày cho hai nhóm độc giả
 
@@ -57,7 +57,7 @@
 
 Đây là các bằng chứng cần thao tác trên GitHub hoặc ý kiến cá nhân; tài liệu không giả lập thay người dùng:
 
-1. Chạy workflow trên GitHub Actions và lưu ảnh một lần thất bại có chủ đích cùng lần chạy thành công sau khi sửa.
+1. Lưu ảnh lần chạy workflow thất bại và thành công từ các đường dẫn GitHub Actions thực tế trong báo cáo.
 2. Mở Pull Request với nhóm khác, nhận tối thiểu năm góp ý thực tế, phản hồi từng góp ý và ghi điểm AI review đã bỏ sót.
 3. Viết lại phần phản tư bằng trải nghiệm/lời của người nộp bài.
 4. Xác nhận tên sinh viên, MSSV, lớp nếu mẫu nộp yêu cầu.

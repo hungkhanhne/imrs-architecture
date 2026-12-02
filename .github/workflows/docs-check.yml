@@ -6,6 +6,9 @@ on:
       - "README.md"
       - "AI_LOG.md"
       - "context-pack.md"
+      - "lab1/**"
+      - "lab2/**"
+      - "lab3/**"
       - "adr/**"
       - "lab4/**"
       - "lab5/**"
@@ -19,6 +22,9 @@ on:
       - "README.md"
       - "AI_LOG.md"
       - "context-pack.md"
+      - "lab1/**"
+      - "lab2/**"
+      - "lab3/**"
       - "adr/**"
       - "lab4/**"
       - "lab5/**"
@@ -51,6 +57,12 @@ jobs:
           done
       - name: Kiểm tra tài liệu Lab 7
         run: |
+          test -f lab1/L1_PhanHungKhanh.pdf
+          test -f lab2/LAB2_MVC.docx
+          test -f lab3/LAB3_DYNAMIC.docx
+          test -f lab4/LAB4_RAG_DESIGN.md
+          test -f lab5/LAB5_C4_SERVING.md
+          test -f lab6/LAB6_EVALUATION_REPORT.md
           test -f docs/SAD.md
           test -f adr/0005-failover-llm-noi-bo.md
           test -f lab7/LAB7_REVIEW.md

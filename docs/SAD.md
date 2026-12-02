@@ -111,7 +111,7 @@ flowchart TB
 
 ### 5.2 Backend và RAG
 
-IMRS Backend gồm `WebUIController`, `QueryOrchestrator`, `AccessPolicy`, `PIIRedactor`, `VectorDBConnector` và `RelationalDBConnector`. `EmbeddingService` dùng chung cho ingestion và query; hai luồng phải cùng model/phiên bản. `VectorDBConnector` là đường truy cập Qdrant. Role lấy từ phiên xác thực phía máy chủ, không tin role trình duyệt tự gửi.
+IMRS Backend gồm `WebUIController`, `QueryOrchestrator`, `AccessPolicy`, `PIIRedactor`, `VectorDBConnector` và `RelationalDBConnector`. `EmbeddingService` dùng chung cho ingestion và query; hai luồng phải cùng model/phiên bản. `VectorDBConnector` là đường truy cập Qdrant. Role lấy từ phiên xác thực phía máy chủ, không tin role trình duyệt tự gửi. Sơ đồ MVC và cấu trúc gốc nằm trong [Lab 2](../lab2/LAB2_MVC.docx).
 
 ### 5.3 LLM Serving Gateway
 
@@ -214,7 +214,7 @@ Nếu Fallback cũng lỗi, yêu cầu kết thúc bằng lỗi có kiểm soát
 
 ### 6.3 Xử lý âm thanh bất đồng bộ
 
-Lab 3 mô tả `RabbitMQ` và `TranscriptionWorker` cho xử lý tệp âm thanh bất đồng bộ. Tệp được tiếp nhận, đưa thông điệp vào hàng đợi và worker xử lý; kết quả theo cơ chế callback/trạng thái trong luồng Lab 3. Tên exchange/queue, giao thức giao diện, retry và dead-letter chưa được chốt trong repo.
+[Lab 3](../lab3/LAB3_DYNAMIC.docx) mô tả `RabbitMQ` và `TranscriptionWorker` cho xử lý tệp âm thanh bất đồng bộ. Tệp được tiếp nhận, đưa thông điệp vào hàng đợi và worker xử lý; kết quả theo cơ chế callback/trạng thái trong luồng Lab 3. Tên exchange/queue, giao thức giao diện, retry và dead-letter chưa được chốt trong hồ sơ tổng hợp này.
 
 ### 6.4 Vòng đời tác vụ CAAN
 
@@ -361,7 +361,7 @@ Các tiêu chí là mục tiêu thiết kế; chỉ ghi đạt/chưa đạt sau 
 | TD6 | Chưa xác nhận cách ly Redis bằng ACL/TTL. | Phê duyệt và kiểm thử truy cập chéo. |
 | TD7 | Ngưỡng LLMOps/drift chưa có baseline. | Đo baseline giả lập và phê duyệt ngưỡng. |
 | TD8 | Chưa có dự toán chi tiết cho giới hạn 15.000 USD. | Xác nhận chi phí và dự phòng. |
-| TD9 | Chi tiết HIS và sơ đồ Lab 2–3 không có trong repo hiện tại. | Đối chiếu deliverable gốc khi được bổ sung. |
+| TD9 | Hợp đồng tích hợp HIS chưa được chốt; sơ đồ Lab 2–3 còn ở định dạng Word gốc. | Chốt hợp đồng HIS và chuyển sơ đồ cần dùng sang tài sản docs-as-code nếu tiếp tục bảo trì SAD. |
 
 ### 11.3 Ma trận truy vết ASR → ADR → thành phần → sơ đồ
 
@@ -396,4 +396,4 @@ Các tiêu chí là mục tiêu thiết kế; chỉ ghi đạt/chưa đạt sau 
 
 ## Giới hạn hồ sơ
 
-Đã tổng hợp sản phẩm có trong repo và tài liệu Lab 7 tham khảo. Benchmark, dự toán, phê duyệt stakeholder, bằng chứng chạy GitHub Actions, Pull Request peer review, hợp đồng HIS và chi tiết/sơ đồ gốc Lab 2–3 không có trong đầu vào hiện tại; hồ sơ không mô tả các nội dung đó như đã xác minh. Các mục tiêu và ngưỡng chưa đo vẫn được ghi là mục tiêu/đề xuất.
+Đã tổng hợp sản phẩm có trong repo và tài liệu Lab 7 tham khảo. Bài Lab 1–3 gốc được lưu trong `lab1/`, `lab2/`, `lab3/`; sơ đồ nhúng trong Word chưa được chuyển toàn bộ sang Markdown. Benchmark, dự toán, phê duyệt stakeholder, bằng chứng chạy GitHub Actions, Pull Request peer review và hợp đồng HIS chưa có trong đầu vào; hồ sơ không mô tả các nội dung đó như đã xác minh. Các mục tiêu và ngưỡng chưa đo vẫn được ghi là mục tiêu/đề xuất.

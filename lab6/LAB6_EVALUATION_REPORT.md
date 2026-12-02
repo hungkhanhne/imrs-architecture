@@ -1,6 +1,7 @@
 # LAB 6 — Đánh giá kiến trúc hệ đa tác nhân CAAN theo ATAM rút gọn
 
 > **Phạm vi:** Đánh giá kiến trúc đề xuất trong tài liệu Lab 6 và các ràng buộc IMRS đã ghi trong `context-pack.md`, Lab 4 và Lab 5. Đây là đánh giá thiết kế; không có triển khai hoặc benchmark mới trong báo cáo này. Không dùng dữ liệu bệnh nhân thật.
+
 ## 1. Phạm vi và kiến trúc ban đầu
 
 Clinical Assistant Agent Network (CAAN) là tính năng trợ lý hành chính lâm sàng đa tác nhân thuộc IMRS. Bác sĩ gửi yêu cầu tổng hợp; `OrchestratorAgent` dùng LLM lập kế hoạch, gọi tuần tự `SummaryAgent`, `DrugInteractionAgent`, `SchedulingAgent` và lặp đến khi LLM trả “hoàn thành”. `SummaryAgent` đưa nguyên văn đoạn lấy từ RAG vào prompt; `SchedulingAgent` ghi lịch ngay; `DataAnalysisAgent` chạy mã Python do LLM tạo trên máy chủ ứng dụng bằng tài khoản dịch vụ backend. Mọi agent dùng chung Redis với khóa `task:<id>`.
